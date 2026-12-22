@@ -1,0 +1,257 @@
+:root {
+  color-scheme: dark;
+  --bg: #101211;
+  --panel: #171917;
+  --panel-2: #1d201e;
+  --line: rgba(255, 255, 255, 0.1);
+  --text: #f6f4ee;
+  --muted: #aaa9a2;
+  --amber: #f0a020;
+  --green: #084018;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button { font: inherit; }
+
+.presenter {
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  grid-template-rows: 72px minmax(0, 1fr);
+}
+
+.topbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(16, 18, 17, 0.96);
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.brand strong, .brand span { display: block; }
+.brand strong { font-size: 15px; }
+.brand div span { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 21px;
+}
+
+.screen-nav {
+  grid-row: 2;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 12px;
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.nav-heading {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 8px 12px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.screen-list { display: grid; gap: 8px; }
+
+.screen-button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.screen-button.active {
+  border-color: rgba(240, 160, 32, .48);
+  background: var(--panel-2);
+}
+
+.screen-button img {
+  width: 36px;
+  height: 48px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.screen-button span { min-width: 0; }
+.screen-button strong { display: block; font-size: 12px; line-height: 1.25; }
+.screen-button small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+
+.stage {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 64px minmax(0, 1fr) 42px;
+}
+
+.stage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow { color: var(--amber); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.stage-toolbar h1 { margin: 3px 0 0; font-size: 18px; }
+.toolbar-actions { display: flex; gap: 6px; }
+.mode-button {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--muted);
+}
+.mode-button.active { border-color: var(--amber); color: var(--text); }
+
+.canvas {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 18px 64px;
+  background-color: #0b0c0b;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.screen-frame {
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+
+.screen-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #fff;
+  box-shadow: 0 18px 60px rgba(0,0,0,.55);
+}
+
+.canvas.actual .screen-frame {
+  height: auto;
+  max-height: none;
+}
+.canvas.actual .screen-frame img {
+  max-width: none;
+  max-height: none;
+}
+
+.stage-arrow {
+  position: sticky;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(23,25,23,.94);
+  color: var(--text);
+  font-size: 30px;
+  line-height: 36px;
+}
+.stage-arrow.previous { grid-column: 1; grid-row: 1; justify-self: start; margin-left: 12px; }
+.stage-arrow.next { grid-column: 3; grid-row: 1; justify-self: end; margin-right: 12px; }
+.canvas { grid-template-columns: 44px minmax(0,1fr) 44px; }
+.screen-frame { grid-column: 2; grid-row: 1; }
+.stage-arrow.previous { grid-column: 1; }
+.stage-arrow.next { grid-column: 3; }
+
+.stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+.progress { display: flex; gap: 5px; }
+.progress i {
+  width: 18px;
+  height: 3px;
+  background: #3b3d3b;
+  border-radius: 2px;
+}
+.progress i.active { background: var(--amber); }
+
+button:focus-visible { outline: 3px solid rgba(240,160,32,.7); outline-offset: 2px; }
+
+@media (max-width: 760px), (orientation: portrait) {
+  .presenter { grid-template-columns: 1fr; grid-template-rows: 64px minmax(0, 1fr) 86px; }
+  .topbar { grid-row: 1; padding: 8px 12px; }
+  .brand div span { display: none; }
+  .screen-nav {
+    grid-column: 1;
+    grid-row: 3;
+    display: block;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px;
+    border-top: 1px solid var(--line);
+    border-right: 0;
+  }
+  .nav-heading { display: none; }
+  .screen-list { display: flex; gap: 6px; }
+  .screen-button { min-width: 190px; }
+  .stage { grid-column: 1; grid-row: 2; grid-template-rows: 58px minmax(0,1fr) 34px; }
+  .stage-toolbar { padding: 6px 12px; }
+  .stage-toolbar h1 { font-size: 14px; }
+  .mode-button { height: 32px; padding: 0 8px; }
+  .canvas { padding: 8px 44px; }
+  .stage-arrow { width: 38px; height: 38px; }
+  .stage-footer { padding: 0 12px; }
+}

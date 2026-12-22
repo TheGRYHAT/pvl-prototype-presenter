@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111413">
+  <title>PVL Signs — Prototype Presenter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="presenter">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">PVL</span>
+        <div>
+          <strong>Prototype Presenter</strong>
+          <span id="projectLabel">PVL Signs Website Prototype</span>
+        </div>
+      </div>
+      <button class="icon-button" id="fullscreenButton" type="button" aria-label="Enter fullscreen">
+        <span aria-hidden="true">⛶</span>
+      </button>
+    </header>
+
+    <aside class="screen-nav" aria-label="Prototype screens">
+      <div class="nav-heading">Screens <span id="screenCount">4</span></div>
+      <div id="screenList" class="screen-list"></div>
+    </aside>
+
+    <section class="stage" aria-live="polite">
+      <div class="stage-toolbar">
+        <div>
+          <span class="eyebrow" id="screenNumber">Screen 1 of 4</span>
+          <h1 id="screenTitle">PVL Signs — Mobile</h1>
+        </div>
+        <div class="toolbar-actions">
+          <button class="mode-button active" id="fitButton" type="button">Fit</button>
+          <button class="mode-button" id="actualButton" type="button">Actual</button>
+        </div>
+      </div>
+      <div class="canvas" id="canvas">
+        <button class="stage-arrow previous" id="previousButton" type="button" aria-label="Previous screen">‹</button>
+        <figure class="screen-frame" id="screenFrame">
+          <img id="screenImage" alt="">
+        </figure>
+        <button class="stage-arrow next" id="nextButton" type="button" aria-label="Next screen">›</button>
+      </div>
+      <div class="stage-footer">
+        <span id="screenMeta">Mobile · 390 × 844</span>
+        <div class="progress" id="progress" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

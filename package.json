@@ -1,0 +1,5 @@
+{
+  "name": "pvl-prototype-presenter",
+  "private": true,
+  "scripts": { "start": "python3 -m http.server 4174" }
+}
