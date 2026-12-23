@@ -195,7 +195,7 @@ button, a { font: inherit; }
   min-height: 0;
   display: grid;
   place-items: center;
-  overflow: auto;
+  overflow: hidden;
   padding: 18px 64px;
   background-color: #0b0c0b;
   background-image:
@@ -205,7 +205,9 @@ button, a { font: inherit; }
 }
 
 .screen-frame {
+  width: 100%;
   height: 100%;
+  max-width: 100%;
   max-height: 100%;
   margin: 0;
   display: grid;
@@ -214,11 +216,17 @@ button, a { font: inherit; }
 
 .screen-frame img {
   display: block;
+  width: auto;
+  height: auto;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
   background: #fff;
   box-shadow: 0 18px 60px rgba(0,0,0,.55);
+}
+
+.canvas.actual {
+  overflow: auto;
 }
 
 .canvas.actual .screen-frame {
@@ -298,10 +306,26 @@ button, a { font: inherit; }
 button:focus-visible, a:focus-visible { outline: 3px solid rgba(240,160,32,.7); outline-offset: 2px; }
 
 @media (max-width: 980px) {
-  .topbar { flex-wrap: wrap; height: auto; }
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    height: auto;
+    gap: 10px;
+  }
   .presenter { grid-template-rows: auto minmax(0, 1fr); }
-  .tabs { order: 3; width: 100%; overflow-x: auto; }
   .brand { min-width: 0; }
+  .tabs {
+    grid-column: 1 / -1;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .top-actions {
+    grid-column: 1 / -1;
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+  .tab { flex: 1 0 auto; }
 }
 
 @media (max-width: 760px), (orientation: portrait) {
@@ -328,7 +352,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(240,160,32,.7); 
   .canvas { padding: 8px 44px; }
   .stage-arrow { width: 38px; height: 38px; }
   .stage-footer { padding: 0 12px; }
-  .live-stage { padding: 0; }
+  .live-stage { padding: 0; overflow: auto; }
   .frame-wrap, .frame-wrap.tablet, .frame-wrap.mobile { width: 100%; max-width: none; }
+  .sheet-wrap { min-width: 1056px; height: auto; min-height: 100%; }
   .text-link { display: none; }
+  .tab { font-size: 12px; padding: 8px 10px; }
 }
