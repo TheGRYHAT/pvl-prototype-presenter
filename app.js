@@ -29,16 +29,28 @@ const screens = [
   }
 ];
 
+const LIVE_URL = 'https://pvl-signs.vercel.app/';
+
 let current = 0;
+let view = 'screens';
 
 const elements = {
+  presenter: document.querySelector('#presenter'),
   list: document.querySelector('#screenList'),
   image: document.querySelector('#screenImage'),
   title: document.querySelector('#screenTitle'),
   number: document.querySelector('#screenNumber'),
   meta: document.querySelector('#screenMeta'),
   canvas: document.querySelector('#canvas'),
-  progress: document.querySelector('#progress')
+  progress: document.querySelector('#progress'),
+  screenNav: document.querySelector('#screenNav'),
+  screenStage: document.querySelector('#screenStage'),
+  liveStage: document.querySelector('#liveStage'),
+  sheetStage: document.querySelector('#sheetStage'),
+  deviceControls: document.querySelector('#deviceControls'),
+  openLink: document.querySelector('#openLink'),
+  frameWrap: document.querySelector('#frameWrap'),
+  projectLabel: document.querySelector('#projectLabel')
 };
 
 function renderList() {
@@ -73,6 +85,45 @@ function show(index) {
   elements.list.querySelector('.active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
+function setView(next) {
+  view = next;
+  document.querySelectorAll('.tab').forEach((tab) => {
+    tab.classList.toggle('active', tab.dataset.view === view);
+  });
+
+  const screensView = view === 'screens';
+  const liveView = view === 'live';
+  const sheetView = view === 'sheet';
+
+  elements.presenter.classList.toggle('screens-view', screensView);
+  elements.presenter.classList.toggle('live-view', liveView || sheetView);
+  elements.screenNav.hidden = !screensView;
+  elements.screenStage.hidden = !screensView;
+  elements.liveStage.hidden = !liveView;
+  elements.sheetStage.hidden = !sheetView;
+  elements.deviceControls.hidden = !liveView;
+  elements.openLink.hidden = !liveView;
+  elements.openLink.href = LIVE_URL;
+
+  elements.projectLabel.textContent = screensView
+    ? 'Screen prototype · 4 captured screens'
+    : liveView
+      ? 'TypeScript prototype · live site'
+      : 'Old site vs. screen prototype';
+}
+
+document.querySelectorAll('.tab').forEach((tab) => {
+  tab.addEventListener('click', () => setView(tab.dataset.view));
+});
+
+document.querySelectorAll('.device').forEach((device) => {
+  device.addEventListener('click', () => {
+    document.querySelectorAll('.device').forEach((item) => item.classList.remove('active'));
+    device.classList.add('active');
+    elements.frameWrap.className = 'frame-wrap' + (device.dataset.size === 'desktop' ? '' : ` ${device.dataset.size}`);
+  });
+});
+
 document.querySelector('#previousButton').addEventListener('click', () => show(current - 1));
 document.querySelector('#nextButton').addEventListener('click', () => show(current + 1));
 
@@ -88,7 +139,7 @@ document.querySelector('#actualButton').addEventListener('click', (event) => {
   document.querySelector('#fitButton').classList.remove('active');
 });
 
-document.querySelector('#fullscreenButton').addEventListener('click', async (event) => {
+document.querySelector('#fullscreenButton').addEventListener('click', async () => {
   if (!document.fullscreenElement) {
     await document.documentElement.requestFullscreen?.();
   } else {
@@ -104,6 +155,7 @@ document.addEventListener('fullscreenchange', () => {
 });
 
 document.addEventListener('keydown', (event) => {
+  if (view !== 'screens') return;
   if (event.key === 'ArrowLeft') show(current - 1);
   if (event.key === 'ArrowRight') show(current + 1);
 });
@@ -120,3 +172,4 @@ elements.canvas.addEventListener('touchend', (event) => {
 }, { passive: true });
 
 show(0);
+setView('screens');

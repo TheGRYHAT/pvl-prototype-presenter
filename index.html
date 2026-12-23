@@ -8,26 +8,39 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="presenter">
+  <main class="presenter" id="presenter">
     <header class="topbar">
       <div class="brand">
         <span class="brand-mark">PVL</span>
         <div>
           <strong>Prototype Presenter</strong>
-          <span id="projectLabel">PVL Signs Website Prototype</span>
+          <span id="projectLabel">Two PVL Signs prototypes</span>
         </div>
       </div>
-      <button class="icon-button" id="fullscreenButton" type="button" aria-label="Enter fullscreen">
-        <span aria-hidden="true">⛶</span>
-      </button>
+      <nav class="tabs" aria-label="Prototypes">
+        <button class="tab active" type="button" data-view="screens">Screen Prototype</button>
+        <button class="tab" type="button" data-view="live">TypeScript Prototype</button>
+        <button class="tab" type="button" data-view="sheet">Comparison Sheet</button>
+      </nav>
+      <div class="top-actions">
+        <div class="devices" id="deviceControls" hidden aria-label="Preview size">
+          <button class="device active" type="button" data-size="desktop" title="Desktop">D</button>
+          <button class="device" type="button" data-size="tablet" title="Tablet">T</button>
+          <button class="device" type="button" data-size="mobile" title="Mobile">M</button>
+        </div>
+        <a class="text-link" id="openLink" href="https://pvl-signs.vercel.app/" target="_blank" rel="noreferrer" hidden>Open live site</a>
+        <button class="icon-button" id="fullscreenButton" type="button" aria-label="Enter fullscreen">
+          <span aria-hidden="true">⛶</span>
+        </button>
+      </div>
     </header>
 
-    <aside class="screen-nav" aria-label="Prototype screens">
+    <aside class="screen-nav" id="screenNav" aria-label="Prototype screens">
       <div class="nav-heading">Screens <span id="screenCount">4</span></div>
       <div id="screenList" class="screen-list"></div>
     </aside>
 
-    <section class="stage" aria-live="polite">
+    <section class="stage" id="screenStage" aria-live="polite">
       <div class="stage-toolbar">
         <div>
           <span class="eyebrow" id="screenNumber">Screen 1 of 4</span>
@@ -48,6 +61,18 @@
       <div class="stage-footer">
         <span id="screenMeta">Mobile · 390 × 844</span>
         <div class="progress" id="progress" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="live-stage" id="liveStage" hidden>
+      <div class="frame-wrap" id="frameWrap">
+        <iframe id="livePreview" title="PVL Signs TypeScript prototype" src="https://pvl-signs.vercel.app/"></iframe>
+      </div>
+    </section>
+
+    <section class="live-stage" id="sheetStage" hidden>
+      <div class="frame-wrap sheet-wrap">
+        <iframe id="sheetPreview" title="PVL Signs comparison sheet" src="comparison-sheet.html"></iframe>
       </div>
     </section>
   </main>
