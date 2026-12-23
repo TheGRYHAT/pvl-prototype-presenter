@@ -72,6 +72,19 @@ function renderProgress() {
   ).join('');
 }
 
+function fitImage() {
+  const actual = elements.canvas.classList.contains('actual');
+  if (actual) {
+    elements.image.style.maxWidth = '';
+    elements.image.style.maxHeight = '';
+    return;
+  }
+  const width = Math.max(160, elements.canvas.clientWidth - 140);
+  const height = Math.max(160, elements.canvas.clientHeight - 36);
+  elements.image.style.maxWidth = `${width}px`;
+  elements.image.style.maxHeight = `${height}px`;
+}
+
 function show(index) {
   current = (index + screens.length) % screens.length;
   const screen = screens[current];
@@ -83,6 +96,7 @@ function show(index) {
   renderList();
   renderProgress();
   elements.list.querySelector('.active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  requestAnimationFrame(fitImage);
 }
 
 function setView(next) {
@@ -131,13 +145,18 @@ document.querySelector('#fitButton').addEventListener('click', (event) => {
   elements.canvas.classList.remove('actual');
   event.currentTarget.classList.add('active');
   document.querySelector('#actualButton').classList.remove('active');
+  fitImage();
 });
 
 document.querySelector('#actualButton').addEventListener('click', (event) => {
   elements.canvas.classList.add('actual');
   event.currentTarget.classList.add('active');
   document.querySelector('#fitButton').classList.remove('active');
+  fitImage();
 });
+
+window.addEventListener('resize', fitImage);
+elements.image.addEventListener('load', fitImage);
 
 document.querySelector('#fullscreenButton').addEventListener('click', async () => {
   if (!document.fullscreenElement) {
